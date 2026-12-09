@@ -54,7 +54,7 @@ app = FastAPI(
         "API REST construida con FastAPI y ONNX Runtime (INT8) para apoyar la separación de residuos "
         "en puntos limpios municipales y sedes educativas. Desarrollada por Gustavo Olivera, Jorge Navarro y Diego Díaz (INACAP)."
     ),
-    version="1.0.0",
+    version="1.1.0",
 )
 
 
@@ -67,7 +67,7 @@ def softmax(logits: np.ndarray) -> np.ndarray:
 @app.get("/")
 def inicio():
     return {
-        "mensaje": "API EcoClasificador TrashNet activa (v1.0 - Grupo 8: Olivera, Navarro, Díaz). Visita /docs para probar con fotografías reales.",
+        "mensaje": "API EcoClasificador TrashNet activa (v1.1 - Grupo 8: Olivera, Navarro, Díaz). Visita /docs para probar con fotografías reales.",
         "modelo": MODELO,
         "clases": CLASES_ES,
         "endpoints": {"estado": "/health", "prediccion": "/predict", "documentacion": "/docs"},
